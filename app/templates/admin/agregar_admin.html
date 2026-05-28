@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Agregar Administrador - Sistema de Facturación{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1><i class="bi bi-person-plus"></i> Agregar Administrador</h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{{ url_for('admin.lista_admins') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="usuario_id" class="form-label">Seleccionar Usuario</label>
+                        <select class="form-control" id="usuario_id" name="usuario_id" required>
+                            <option value="">-- Seleccionar usuario --</option>
+                            {% for usuario in usuarios %}
+                                <option value="{{ usuario.id }}">{{ usuario.username }} ({{ usuario.email }})</option>
+                            {% endfor %}
+                        </select>
+                        <small class="form-text text-muted">Selecciona un usuario para convertirlo en administrador</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nombre_completo" class="form-label">Nombre Completo</label>
+                        <input type="text" class="form-control" id="nombre_completo" name="nombre_completo" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="departamento" class="form-label">Departamento</label>
+                        <input type="text" class="form-control" id="departamento" name="departamento" placeholder="Ej: Ventas, Finanzas">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="telefono" class="form-label">Teléfono</label>
+                        <input type="tel" class="form-control" id="telefono" name="telefono" placeholder="Ej: +595 981 123456">
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Crear Administrador
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
