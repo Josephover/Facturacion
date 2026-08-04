@@ -17,6 +17,7 @@ class Admin(models.Model):
         "usuarios.Usuario",
         on_delete=models.PROTECT,
         related_name="admins_creados",
+        db_column="creado_por",
         blank=True,
         null=True,
     )

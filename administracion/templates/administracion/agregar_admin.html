@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Agregar Administrador - Sistema de Facturación{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1><i class="bi bi-person-plus"></i> Agregar Administrador</h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{% url 'administracion:lista_admins' %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_usuario" class="form-label">{{ form.usuario.label }}</label>
+                        {{ form.usuario }}
+                        {% if form.usuario.errors %}
+                            <div class="text-danger small">{{ form.usuario.errors|striptags }}</div>
+                        {% endif %}
+                        <small class="form-text text-muted">Selecciona un usuario para convertirlo en administrador</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_nombre_completo" class="form-label">{{ form.nombre_completo.label }}</label>
+                        {{ form.nombre_completo }}
+                        {% if form.nombre_completo.errors %}
+                            <div class="text-danger small">{{ form.nombre_completo.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_departamento" class="form-label">{{ form.departamento.label }}</label>
+                        {{ form.departamento }}
+                        {% if form.departamento.errors %}
+                            <div class="text-danger small">{{ form.departamento.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="id_telefono" class="form-label">{{ form.telefono.label }}</label>
+                        {{ form.telefono }}
+                        {% if form.telefono.errors %}
+                            <div class="text-danger small">{{ form.telefono.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">{{ form.non_field_errors|striptags }}</div>
+                    {% endif %}
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Crear Administrador
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -22,7 +22,7 @@ class Migration(migrations.Migration):
                 ('telefono', models.CharField(blank=True, max_length=20, null=True)),
                 ('departamento', models.CharField(blank=True, max_length=100, null=True)),
                 ('fecha_creacion', models.DateTimeField(default=django.utils.timezone.now)),
-                ('creado_por', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='admins_creados', to='usuarios.usuario')),
+                ('creado_por', models.ForeignKey(blank=True, null=True, db_column='creado_por', on_delete=django.db.models.deletion.PROTECT, related_name='admins_creados', to='usuarios.usuario')),
                 ('usuario', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='admin_profile', to='usuarios.usuario')),
             ],
             options={

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Administradores - Sistema de Facturación{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1><i class="bi bi-shield-check"></i> Administradores</h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{% url 'administracion:agregar_admin' %}" class="btn btn-primary">
+            <i class="bi bi-person-plus"></i> Agregar Administrador
+        </a>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Nombre completo</th>
+                    <th>Usuario</th>
+                    <th>Email</th>
+                    <th>Departamento</th>
+                    <th>Teléfono</th>
+                    <th>Creado por</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if admins %}
+                    {% for admin in admins %}
+                    <tr>
+                        <td>{{ admin.nombre_completo }}</td>
+                        <td><span class="badge bg-success">{{ admin.usuario.username }}</span></td>
+                        <td>{{ admin.usuario.email }}</td>
+                        <td>{{ admin.departamento|default:'N/A' }}</td>
+                        <td>{{ admin.telefono|default:'N/A' }}</td>
+                        <td>{{ admin.creado_por.username|default:'N/A' }}</td>
+                        <td>
+                            <a href="{% url 'administracion:editar_admin' admin.id %}" class="btn btn-sm btn-warning">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <form method="post" action="{% url 'administracion:eliminar_admin' admin.id %}" class="d-inline" onsubmit="return confirm('¿Estás seguro?');">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4">
+                            <p class="text-muted mb-0">No hay administradores registrados</p>
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

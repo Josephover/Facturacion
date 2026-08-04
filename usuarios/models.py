@@ -11,6 +11,7 @@ class Usuario(models.Model):
     password_hash = models.CharField(max_length=255)
     es_admin = models.BooleanField(default=False)
     activo = models.BooleanField(default=True)
+    last_login = models.DateTimeField(blank=True, null=True)
     fecha_creacion = models.DateTimeField(default=timezone.now)
 
     class Meta:
