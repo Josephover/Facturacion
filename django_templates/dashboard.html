@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Sistema de Facturación{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h1><i class="bi bi-graph-up"></i> Dashboard</h1>
+        <p class="text-muted">Bienvenido, {{ user.username }}</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card bg-primary text-white shadow">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-file-earmark"></i> Total Facturas</h5>
+                <h2>{{ total_facturas }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body">
+                <h5 class="card-title"><i class="bi bi-cash-coin"></i> Total Vendido</h5>
+                <h2>${{ total_vendido|floatformat:2 }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-tools"></i> Acciones Rápidas</h5>
+            </div>
+            <div class="card-body">
+                <a href="#" class="btn btn-primary me-2 disabled">
+                    <i class="bi bi-plus-circle"></i> Nueva Factura
+                </a>
+                <a href="#" class="btn btn-info me-2 disabled">
+                    <i class="bi bi-list-check"></i> Ver Facturas
+                </a>
+                {% if user.es_admin %}
+                    <span class="badge bg-warning text-dark">Administrador activo</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -38,7 +38,7 @@ ROOT_URLCONF = "django_project.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "django_templates", BASE_DIR / "app" / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -49,6 +49,15 @@ TEMPLATES = [
         },
     },
 ]
+
+AUTHENTICATION_BACKENDS = [
+    "usuarios.backends.UsuarioBackend",
+    "django.contrib.auth.backends.ModelBackend",
+]
+
+LOGIN_URL = "usuarios:login"
+LOGIN_REDIRECT_URL = "usuarios:dashboard"
+LOGOUT_REDIRECT_URL = "usuarios:login"
 
 WSGI_APPLICATION = "django_project.wsgi.application"
 ASGI_APPLICATION = "django_project.asgi.application"
