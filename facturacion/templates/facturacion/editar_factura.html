@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Factura - Sistema de Facturación{% endblock %}
+
+{% block extra_css %}
+<style>
+    .items-container {
+        max-height: 400px;
+        overflow-y: auto;
+    }
+    .item-row {
+        border: 1px solid #dee2e6;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1><i class="bi bi-pencil"></i> Editar Factura {{ factura.numero_factura }}</h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{% url 'facturacion:detalle_factura' factura.id %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<form method="POST" novalidate id="facturaForm">
+    {% csrf_token %}
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-person"></i> Datos del Cliente</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="cliente_nombre" class="form-label">Nombre del Cliente</label>
+                        <input type="text" class="form-control" id="cliente_nombre" name="cliente_nombre" value="{{ factura.cliente_nombre }}" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="cliente_ruc" class="form-label">RUC (Opcional)</label>
+                            <input type="text" class="form-control" id="cliente_ruc" name="cliente_ruc" value="{{ factura.cliente_ruc|default:'' }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="cliente_email" class="form-label">Email (Opcional)</label>
+                            <input type="email" class="form-control" id="cliente_email" name="cliente_email" value="{{ factura.cliente_email|default:'' }}">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="cliente_telefono" class="form-label">Teléfono (Opcional)</label>
+                            <input type="tel" class="form-control" id="cliente_telefono" name="cliente_telefono" value="{{ factura.cliente_telefono|default:'' }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="cliente_direccion" class="form-label">Dirección (Opcional)</label>
+                        <textarea class="form-control" id="cliente_direccion" name="cliente_direccion" rows="2">{{ factura.cliente_direccion|default:'' }}</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-list-ul"></i> Detalle de Artículos</h5>
+                </div>
+                <div class="card-body">
+                    <div class="items-container" id="itemsContainer">
+                        {% for item in factura.items.all %}
+                        <div class="item-row">
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label>Descripción</label>
+                                    <input type="text" class="form-control" name="descripcion[]" value="{{ item.descripcion }}" required>
+                                </div>
+                                <div class="col-md-2 mb-2">
+                                    <label>Cantidad</label>
+                                    <input type="number" class="form-control cantidad" name="cantidad[]" step="0.01" value="{{ item.cantidad }}" required>
+                                </div>
+                                <div class="col-md-2 mb-2">
+                                    <label>Precio Unit.</label>
+                                    <input type="number" class="form-control precio" name="precio[]" step="0.01" value="{{ item.precio_unitario }}" required>
+                                </div>
+                                <div class="col-md-2 mb-2">
+                                    <label>&nbsp;</label>
+                                    <button type="button" class="btn btn-danger w-100 btn-eliminar">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <button type="button" class="btn btn-secondary w-100" id="btnAgregarItem">
+                        <i class="bi bi-plus-circle"></i> Agregar Artículo
+                    </button>
+                </div>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-sticky"></i> Notas (Opcional)</h5>
+                </div>
+                <div class="card-body">
+                    <textarea class="form-control" id="notas" name="notas" rows="4">{{ factura.notas|default:'' }}</textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow sticky-top" style="top: 20px;">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-calculator"></i> Resumen</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal:</span>
+                            <strong id="subtotal">${{ factura.subtotal|floatformat:2 }}</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>IVA (12%):</span>
+                            <strong id="impuesto">${{ factura.impuesto|floatformat:2 }}</strong>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between">
+                            <h5 class="mb-0">TOTAL:</h5>
+                            <h5 class="mb-0" id="total">${{ factura.total|floatformat:2 }}</h5>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Actualizar Factura
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function calcularTotales() {
+        let subtotal = 0;
+
+        document.querySelectorAll('.item-row').forEach(row => {
+            const cantidad = parseFloat(row.querySelector('.cantidad').value) || 0;
+            const precio = parseFloat(row.querySelector('.precio').value) || 0;
+            subtotal += cantidad * precio;
+        });
+
+        const impuesto = subtotal * 0.12;
+        const total = subtotal + impuesto;
+
+        document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+        document.getElementById('impuesto').textContent = '$' + impuesto.toFixed(2);
+        document.getElementById('total').textContent = '$' + total.toFixed(2);
+    }
+
+    function agregarItem() {
+        const html = `
+            <div class="item-row">
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <label>Descripción</label>
+                        <input type="text" class="form-control" name="descripcion[]" required>
+                    </div>
+                    <div class="col-md-2 mb-2">
+                        <label>Cantidad</label>
+                        <input type="number" class="form-control cantidad" name="cantidad[]" step="0.01" value="1" required>
+                    </div>
+                    <div class="col-md-2 mb-2">
+                        <label>Precio Unit.</label>
+                        <input type="number" class="form-control precio" name="precio[]" step="0.01" required>
+                    </div>
+                    <div class="col-md-2 mb-2">
+                        <label>&nbsp;</label>
+                        <button type="button" class="btn btn-danger w-100 btn-eliminar">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('itemsContainer').insertAdjacentHTML('beforeend', html);
+        agregarEventos();
+    }
+
+    function agregarEventos() {
+        document.querySelectorAll('.cantidad, .precio').forEach(input => {
+            input.addEventListener('change', calcularTotales);
+            input.addEventListener('input', calcularTotales);
+        });
+
+        document.querySelectorAll('.btn-eliminar').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (document.querySelectorAll('.item-row').length > 1) {
+                    this.closest('.item-row').remove();
+                    calcularTotales();
+                } else {
+                    alert('Debes tener al menos un artículo');
+                }
+            });
+        });
+    }
+
+    document.getElementById('btnAgregarItem').addEventListener('click', agregarItem);
+
+    document.getElementById('facturaForm').addEventListener('submit', function(e) {
+        const items = document.querySelectorAll('.item-row');
+        if (items.length === 0) {
+            e.preventDefault();
+            alert('Debes agregar al menos un artículo');
+        }
+    });
+
+    agregarEventos();
+    calcularTotales();
+</script>
+{% endblock %}
