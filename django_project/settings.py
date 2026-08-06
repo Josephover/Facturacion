@@ -85,4 +85,6 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "app" / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+PDF_STORAGE_DIR = Path(os.environ.get("DJANGO_PDF_STORAGE_DIR", BASE_DIR / "pdfs"))
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

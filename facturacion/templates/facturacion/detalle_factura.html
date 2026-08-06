@@ -134,6 +134,9 @@
                 <h5 class="mb-0"><i class="bi bi-tools"></i> Acciones</h5>
             </div>
             <div class="card-body">
+                <a href="{% url 'facturacion:descargar_pdf' factura.id %}" class="btn btn-primary w-100 mb-2">
+                    <i class="bi bi-download"></i> Descargar PDF
+                </a>
                 {% if factura.estado != 'pagada' %}
                     <a href="{% url 'facturacion:editar_factura' factura.id %}" class="btn btn-warning w-100 mb-2">
                         <i class="bi bi-pencil"></i> Editar

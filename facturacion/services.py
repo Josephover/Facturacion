@@ -1,9 +1,24 @@
+import os
+
+from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
+
+from app.utils.pdf_generator import generar_pdf_factura
 
 from .models import Factura, ItemFactura
 
 ESTADOS_FACTURA = ("pendiente", "pagada", "cancelada")
+
+
+def obtener_directorio_pdfs():
+    pdf_folder = getattr(settings, "PDF_STORAGE_DIR", settings.BASE_DIR / "pdfs")
+    os.makedirs(pdf_folder, exist_ok=True)
+    return pdf_folder
+
+
+def generar_pdf_de_factura(factura, usuario):
+    return generar_pdf_factura(factura, usuario, pdf_folder=str(obtener_directorio_pdfs()))
 
 
 def generar_numero_factura():

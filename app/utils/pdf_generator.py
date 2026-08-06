@@ -7,11 +7,12 @@ from reportlab.lib.enums import TA_CENTER, TA_RIGHT, TA_LEFT
 from datetime import datetime
 import os
 
-def generar_pdf_factura(factura, usuario):
+def generar_pdf_factura(factura, usuario, pdf_folder=None):
     """Generar PDF de factura usando ReportLab"""
     
     # Crear carpeta para PDFs si no existe
-    pdf_folder = os.path.join(os.path.dirname(__file__), '..', '..', 'pdfs')
+    if pdf_folder is None:
+        pdf_folder = os.path.join(os.path.dirname(__file__), '..', '..', 'pdfs')
     os.makedirs(pdf_folder, exist_ok=True)
     
     # Ruta del PDF
@@ -122,7 +123,8 @@ def generar_pdf_factura(factura, usuario):
     story.append(Paragraph("DETALLES DE LA FACTURA", heading_style))
     
     items_data = [['Descripción', 'Cantidad', 'Precio Unitario', 'Subtotal']]
-    for item in factura.items:
+    factura_items = factura.items.all() if hasattr(factura.items, 'all') else factura.items
+    for item in factura_items:
         items_data.append([
             item.descripcion,
             f"{item.cantidad}",

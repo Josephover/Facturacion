@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .models import Factura
@@ -10,6 +11,7 @@ from .services import (
     crear_factura_para_usuario,
     eliminar_factura,
     extraer_items_de_post,
+    generar_pdf_de_factura,
     obtener_facturas_por_usuario,
 )
 
@@ -44,6 +46,25 @@ def detalle_factura(request, factura_id):
         return redirect("facturacion:lista_facturas")
 
     return render(request, "facturacion/detalle_factura.html", {"factura": factura, "estados_factura": ESTADOS_FACTURA})
+
+
+@login_required
+def descargar_pdf_factura(request, factura_id):
+    factura = get_object_or_404(Factura, pk=factura_id)
+
+    if factura.usuario_id != request.user.id:
+        messages.error(request, "No tienes permiso para descargar esta factura")
+        return redirect("facturacion:lista_facturas")
+
+    pdf_path = generar_pdf_de_factura(factura, request.user)
+    pdf_file = open(pdf_path, "rb")
+    response = FileResponse(
+        pdf_file,
+        as_attachment=True,
+        filename=f"{factura.numero_factura}.pdf",
+        content_type="application/pdf",
+    )
+    return response
 
 
 @login_required
