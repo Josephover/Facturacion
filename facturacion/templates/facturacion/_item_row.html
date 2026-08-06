@@ -1,0 +1,22 @@
+<div class="item-row">
+    <div class="row">
+        <div class="col-md-6 mb-2">
+            <label>Descripción</label>
+            <input type="text" class="form-control" name="descripcion[]" value="{{ item.descripcion|default:'' }}" required>
+        </div>
+        <div class="col-md-2 mb-2">
+            <label>Cantidad</label>
+            <input type="number" class="form-control cantidad" name="cantidad[]" step="0.01" value="{{ item.cantidad|default:1 }}" required>
+        </div>
+        <div class="col-md-2 mb-2">
+            <label>Precio Unit.</label>
+            <input type="number" class="form-control precio" name="precio[]" step="0.01" value="{{ item.precio_unitario|default:'' }}" required>
+        </div>
+        <div class="col-md-2 mb-2">
+            <label>&nbsp;</label>
+            <button type="button" class="btn btn-danger w-100 btn-eliminar">
+                <i class="bi bi-trash"></i>
+            </button>
+        </div>
+    </div>
+</div>
