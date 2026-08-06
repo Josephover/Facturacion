@@ -32,3 +32,5 @@ pdfs/
 *.swp
 *.swo
 .DS_Store
+ARCHITECTURE.md
+PLAN_MIGRATION.md
